@@ -30,8 +30,8 @@
 ## Структура проекта
 
 ```
-KUR/
-├── src/
+/
+├── docs/
 │   ├── Pictures/
 │   │   ├── Dithered_bgw.png            
 │   │   ├── Dithering_ex_1.png        
