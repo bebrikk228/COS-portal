@@ -31,24 +31,23 @@
 
 ```
 /
-├── docs/
-│   ├── Pictures/
-│   │   ├── Dithered_bgw.png            
-│   │   ├── Dithering_ex_1.png        
-│   │   ├── Dithering_ex_2.png      
-│   │   ├── Dithering_ex_3.png      
-│   │   ├── Dithering_ex_4.png     
-│   │   ├── Michelangelo's_David_-_Bayer.png       
-│   │   ├── Michelangelo's_David_-_Floyd-Steinberg.png
-│   │   └── Michelangelo's_David_-_ruis.png
-│   ├── antialiasing.html        
-│   ├── color-quantization.html           
-│   ├── index.html                   
-│   ├── Kur_Dithering.html           
-│   ├── script.js                    
-│   ├── style.css                    
-│   ├── texture-filtering.html         
-│   └── tone-mapping.html            
+├── Pictures/
+│   ├── Dithered_bgw.png            
+│   ├── Dithering_ex_1.png        
+│   ├── Dithering_ex_2.png      
+│   ├── Dithering_ex_3.png      
+│   ├── Dithering_ex_4.png     
+│   ├── Michelangelo's_David_-_Bayer.png       
+│   ├── Michelangelo's_David_-_Floyd-Steinberg.png
+│   └── Michelangelo's_David_-_ruis.png
+├── antialiasing.html        
+├── color-quantization.html           
+├── index.html                   
+├── Kur_Dithering.html           
+├── script.js                    
+├── style.css                    
+├── texture-filtering.html         
+├── tone-mapping.html            
 └── README.md                        
 ```
 
