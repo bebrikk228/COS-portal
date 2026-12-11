@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="Pictures/Dithered_bgw.png" type="image/x-icon">
+    <title>ЦОС Портал — Электронный глоссарий приёмов компьютерной графики</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="page-top">
+
+    <div class="page-container">
+
+        <!-- БЛОК A: Шапка сайта (единая с Kur_Dithering.html) -->
+        <header class="site-header block-a" id="site-header">
+            <a href="index.html" class="logo" aria-current="page" title="Главная страница портала">
+                <img src="Pictures/Dithered_bgw.png" alt="Логотип ЦОС Портал">
+                <span>ЦОС Портал</span>
+            </a>
+
+            <button type="button" id="burger-btn" class="burger-icon" aria-label="Открыть меню навигации" aria-expanded="false" aria-controls="main-nav">
+                <span></span>
+            </button>
+
+            <nav class="main-navigation" id="main-nav">
+                <ul class="nav-list">
+                    <!-- Выпадающее меню: Глоссарий (5 статьи) -->
+                    <li class="nav-item has-dropdown">
+                        <button type="button" class="nav-action-btn dropdown-trigger" aria-expanded="false" aria-controls="glossary-menu">
+                            <span>Глоссарий</span>
+                            <span class="chevron" aria-hidden="true">▾</span>
+                        </button>
+                        <div class="nav-dropdown glossary-dropdown" id="glossary-menu" role="menu">
+                            <div class="dropdown-section-title">Основные статьи раздела</div>
+                            <ul class="dropdown-articles-list">
+                                <li>
+                                    <a href="Kur_Dithering.html" class="dropdown-article-link">
+                                        <span class="article-name">Dithering (Дизеринг)</span>
+                                        <span class="article-tag">Растр</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="color-quantization.html" class="dropdown-article-link">
+                                        <span class="article-name">Квантование цвета</span>
+                                        <span class="article-tag">Палитры</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="tone-mapping.html" class="dropdown-article-link">
+                                        <span class="article-name">Tone Mapping (Тоновое отображение)</span>
+                                        <span class="article-tag">HDR → SDR</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="texture-filtering.html" class="dropdown-article-link">
+                                        <span class="article-name">Фильтрация текстур</span>
+                                        <span class="article-tag">Mipmap</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="antialiasing.html" class="dropdown-article-link">
+                                        <span class="article-name">Anti-Aliasing (Сглаживание)</span>
+                                        <span class="article-tag">Семплинг</span>
+                                    </a>
+                                </li>
+                            </ul>
+                            <div class="dropdown-footer">
+                                <a href="#articles-catalog" class="dropdown-all-btn">К списку статей на странице ↓</a>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- Выпадающее меню: Настройки -->
+                    <li class="nav-item has-dropdown">
+                        <button type="button" class="nav-action-btn dropdown-trigger" aria-expanded="false" aria-controls="settings-menu">
+                            <span>Настройки</span>
+                            <span class="chevron" aria-hidden="true">▾</span>
+                        </button>
+                        <div class="nav-dropdown settings-dropdown" id="settings-menu">
+                            <div class="dropdown-section-title">Внешний вид и отображение</div>
+
+                            <div class="setting-row">
+                                <span class="setting-label">Тема оформления</span>
+                                <div class="segmented-control" role="group" aria-label="Выбор темы">
+                                    <button type="button" class="seg-btn is-active" data-theme-value="light">Светлая</button>
+                                    <button type="button" class="seg-btn" data-theme-value="dark">Тёмная</button>
+                                </div>
+                            </div>
+
+                            <div class="setting-row">
+                                <span class="setting-label">Размер шрифта</span>
+                                <div class="segmented-control" role="group" aria-label="Размер шрифта">
+                                    <button type="button" class="seg-btn" data-font-value="small">A−</button>
+                                    <button type="button" class="seg-btn is-active" data-font-value="normal">A</button>
+                                    <button type="button" class="seg-btn" data-font-value="large">A+</button>
+                                </div>
+                            </div>
+
+                            <label class="setting-toggle-row" for="toggle-motion">
+                                <span class="setting-label">Плавные анимации интерфейса</span>
+                                <input type="checkbox" id="toggle-motion" class="switch-input" checked>
+                                <span class="switch-track" aria-hidden="true"></span>
+                            </label>
+
+                            <div class="dropdown-footer">
+                                <button type="button" id="reset-settings-btn" class="reset-settings-btn">Сбросить настройки</button>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- БЛОК B: Основной контент главной страницы -->
+        <main class="block-b">
+
+            <!-- Hero-секция главной страницы -->
+            <section class="home-hero" aria-labelledby="home-title">
+                <div class="home-hero-grid">
+                    <div class="home-hero-content">
+                        <span class="meta-badge">Справочный веб-ресурс • Версия 1.0</span>
+                        <h1 id="home-title">Электронный глоссарий приёмов компьютерной графики</h1>
+                        <p class="home-hero-desc">
+                            Систематизированная база знаний по методам растровой обработки, управления цветом, квантования палитр и пространственной фильтрации изображений с интерактивными разборами алгоритмов.
+                        </p>
+                    </div>
+
+                    <!-- Сводная карточка статистики портала -->
+                    <aside class="home-stats-panel" aria-label="Сводка по глоссарию">
+                        <div class="stat-tile">
+                            <span class="stat-number">05</span>
+                            <span class="stat-caption">Базовые статьи</span>
+                        </div>
+                        <div class="stat-tile">
+                            <span class="stat-number">12+</span>
+                            <span class="stat-caption">Алгоритмов и матриц</span>
+                        </div>
+                        <div class="stat-tile">
+                            <span class="stat-number">18</span>
+                            <span class="stat-caption">Ключевых терминов</span>
+                        </div>
+                        <div class="stat-tile">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-caption">Интерактивные схемы</span>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- Отдельная панель поиска по глоссарию -->
+            <section class="search-toolbar-card" aria-label="Поиск по глоссарию">
+                <div class="search-toolbar-main">
+                    <div class="glossary-search-box">
+                        <label for="glossary-search" class="visually-hidden">Поиск по статьям и терминам глоссария</label>
+                        <input
+                            id="glossary-search"
+                            type="search"
+                            class="glossary-search-input"
+                            placeholder="Поиск по названию, алгоритму или термину..."
+                            autocomplete="off"
+                        >
+                        <button type="button" id="clear-search-btn" class="clear-search-btn" aria-label="Очистить поиск" hidden>✕</button>
+                    </div>
+                    <div class="search-status-counter" id="search-status-counter" aria-live="polite">
+                        Найдено: 5 ст. · 12 терм.
+                    </div>
+                </div>
+
+                <div class="search-quick-hints">
+                    <span class="hints-label">Быстрые запросы:</span>
+                    <button type="button" class="hint-chip" data-query="дизеринг">дизеринг</button>
+                    <button type="button" class="hint-chip" data-query="палитра">палитра</button>
+                    <button type="button" class="hint-chip" data-query="HDR">HDR</button>
+                    <button type="button" class="hint-chip" data-query="Mipmap">Mipmap</button>
+                </div>
+            </section>
+
+            <!-- Раздел 1: Каталог основных статей -->
+            <section id="articles-catalog" class="content-section">
+                <div class="catalog-header-row">
+                    <div class="catalog-title-group">
+                        <div>
+                            <h2>Основные разделы глоссария</h2>
+                            <p class="section-lead-text">Выберите тему для изучения теории, математических моделей и визуальных примеров.</p>
+                        </div>
+                        <button type="button" id="toggle-all-articles-btn" class="expand-terms-btn" aria-expanded="false">
+                            <span class="expand-terms-label">Показать все статьи</span>
+                            <span class="expand-terms-arrow" aria-hidden="true">▾</span>
+                        </button>
+                    </div>
+                    <div class="category-filters" role="group" aria-label="Фильтр статей по категориям">
+                        <button type="button" class="filter-pill is-active" data-category="all">Все статьи</button>
+                        <button type="button" class="filter-pill" data-category="raster">Растр и палитры</button>
+                        <button type="button" class="filter-pill" data-category="color">Цвет и свет</button>
+                        <button type="button" class="filter-pill" data-category="filtering">Фильтрация</button>
+                    </div>
+                </div>
+
+                <div class="articles-grid" id="articles-grid">
+                    <!-- Статья 1: Dithering -->
+                    <article class="article-card" data-category="raster" data-keywords="дизеринг dithering шум квантования флойд стейнберг байер аткинсон бандинг tpdf lsb">
+                        <div class="article-card-top">
+                            <span class="article-card-num">01</span>
+                            <span class="article-card-cat">Растровая графика и ЦОС</span>
+                        </div>
+                        <h3><a href="Kur_Dithering.html">Dithering (Дизеринг)</a></h3>
+                        <p>
+                            Намеренное внесение псевдослучайного или упорядоченного шума перед снижением разрядности сигнала для устранения ступенчатых градиентов и имитации полутонов.
+                        </p>
+                        <div class="article-card-tags">
+                            <span>Floyd–Steinberg</span>
+                            <span>Bayer Matrix</span>
+                            <span>Noise Shaping</span>
+                        </div>
+                        <div class="article-card-footer">
+                            <span class="read-time">~7 мин чтения</span>
+                            <a href="Kur_Dithering.html" class="card-open-link">Открыть статью →</a>
+                        </div>
+                    </article>
+
+                    <!-- Статья 2: Квантование цвета -->
+                    <article class="article-card" data-category="raster" data-keywords="квантование цвета палитра median cut octree k-means индексированные цвета gif png-8">
+                        <div class="article-card-top">
+                            <span class="article-card-num">02</span>
+                            <span class="article-card-cat">Палитры и сжатие</span>
+                        </div>
+                        <h3><a href="color-quantization.html">Квантование цвета (Color Quantization)</a></h3>
+                        <p>
+                            Алгоритмы редукции многоцветного изображения к оптимальной фиксированной палитре из 16–256 оттенков с минимальной визуальной потерей контраста.
+                        </p>
+                        <div class="article-card-tags">
+                            <span>Median Cut</span>
+                            <span>Octree</span>
+                            <span>K-Means</span>
+                        </div>
+                        <div class="article-card-footer">
+                            <span class="read-time">~6 мин чтения</span>
+                            <a href="color-quantization.html" class="card-open-link">Открыть статью →</a>
+                        </div>
+                    </article>
+
+                    <!-- Статья 3: Tone Mapping -->
+                    <article class="article-card" data-category="color" data-keywords="tone mapping тоновое отображение hdr sdr reinhard aces экспозиция динамический диапазон гамма">
+                        <div class="article-card-top">
+                            <span class="article-card-num">03</span>
+                            <span class="article-card-cat">Цвет и динамический диапазон</span>
+                        </div>
+                        <h3><a href="tone-mapping.html">Tone Mapping (Тоновое отображение)</a></h3>
+                        <p>
+                            Нелинейное сжатие широкого динамического диапазона яркости (HDR) в стандартный диапазон дисплеев (SDR) с сохранением деталей в светах и глубоких тенях.
+                        </p>
+                        <div class="article-card-tags">
+                            <span>Reinhard</span>
+                            <span>ACES Filmic</span>
+                            <span>HDR → SDR</span>
+                        </div>
+                        <div class="article-card-footer">
+                            <span class="read-time">~8 мин чтения</span>
+                            <a href="tone-mapping.html" class="card-open-link">Открыть статью →</a>
+                        </div>
+                    </article>
+
+                    <!-- Статья 4: Фильтрация текстур -->
+                    <article class="article-card" data-category="filtering" data-keywords="фильтрация текстур bilinear trilinear anisotropic mipmap мипмаппинг тексель интерполяция">
+                        <div class="article-card-top">
+                            <span class="article-card-num">04</span>
+                            <span class="article-card-cat">Текстурирование и семплинг</span>
+                        </div>
+                        <h3><a href="texture-filtering.html">Фильтрация текстур (Texture Filtering)</a></h3>
+                        <p>
+                            Методы интерполяции текселей при масштабировании и наклоне поверхностей: от билинейной выборки до трилинейных пирамид Mipmap и анизотропной фильтрации.
+                        </p>
+                        <div class="article-card-tags">
+                            <span>Bilinear / Trilinear</span>
+                            <span>Mipmapping</span>
+                            <span>Anisotropic</span>
+                        </div>
+                        <div class="article-card-footer">
+                            <span class="read-time">~7 мин чтения</span>
+                            <a href="texture-filtering.html" class="card-open-link">Открыть статью →</a>
+                        </div>
+                    </article>
+
+                    <!-- Статья 5: Anti-Aliasing -->
+                    <article class="article-card is-extra-article" data-category="filtering" data-keywords="anti-aliasing сглаживание msaa fxaa taa ssaa">
+                        <div class="article-card-top">
+                            <span class="article-card-num">05</span>
+                            <span class="article-card-cat">Сглаживание и семплинг</span>
+                        </div>
+                        <h3><a href="antialiasing.html">Anti-Aliasing (Сглаживание)</a></h3>
+                        <p>Методы подавления ступенчатых границ и мерцания на краях геометрии и контрастных переходах: суперсэмплинг, MSAA, FXAA и темпоральное сглаживание TAA.</p>
+                        <div class="article-card-tags">
+                            <span>MSAA</span>
+                            <span>FXAA</span>
+                            <span>TAA</span>
+                        </div>
+                        <div class="article-card-footer">
+                            <span class="read-time">~7 мин чтения</span>
+                            <a href="antialiasing.html" class="card-open-link">Открыть статью →</a>
+                        </div>
+                    </article>
+                </div>
+
+                <div id="no-articles-msg" class="empty-search-state" hidden>
+                    По вашему запросу статьи не найдены. Попробуйте изменить поисковый запрос или сбросить фильтр категорий.
+                </div>
+            </section>
+
+            <!-- Раздел 2: Быстрый указатель терминов -->
+            <section id="quick-index" class="content-section">
+                <div class="quick-index-header">
+                    <div>
+                        <h2>Быстрый указатель терминов</h2>
+                        <p class="section-lead-text">Ключевые понятия по всем разделам глоссария с переходом к статьям.</p>
+                    </div>
+                    <button
+                        type="button"
+                        id="toggle-all-terms-btn"
+                        class="expand-terms-btn"
+                        aria-expanded="false"
+                        aria-controls="quick-terms-grid"
+                    >
+                        <span class="expand-terms-label">Показать все</span>
+                        <span class="expand-terms-arrow" aria-hidden="true">▾</span>
+                    </button>
+                </div>
+
+                <div class="quick-terms-grid" id="quick-terms-grid">
+                    <!-- Базовые термины (видны по умолчанию) -->
+                    <a href="Kur_Dithering.html#glossary-section" class="quick-term-card" data-term="бандинг color banding градиент дизеринг">
+                        <strong>Бандинг (Color Banding)</strong>
+                        <span>Резкие ступенчатые полосы на плавных градиентах при недостаточной разрядности цвета.</span>
+                    </a>
+                    <a href="Kur_Dithering.html#quantization-section" class="quick-term-card" data-term="шаг квантования lsb младший значащий бит">
+                        <strong>Шаг квантования (LSB)</strong>
+                        <span>Минимальное приращение амплитуды, соответствующее весу младшего значащего бита.</span>
+                    </a>
+                    <a href="Kur_Dithering.html#audio-section" class="quick-term-card" data-term="нойз-шейпинг noise shaping спектр шума">
+                        <strong>Нойз-шейпинг (Noise Shaping)</strong>
+                        <span>Смещение спектральной мощности шума квантования в область низкочувствительных частот.</span>
+                    </a>
+                    <a href="color-quantization.html#cq-glossary" class="quick-term-card" data-term="индексированная палитра clut таблица цветов">
+                        <strong>Индексированная палитра (CLUT)</strong>
+                        <span>Таблица ограниченного набора цветов, на элементы которой ссылаются пиксели растра.</span>
+                    </a>
+                    <a href="tone-mapping.html#tm-glossary" class="quick-term-card" data-term="динамический диапазон hdr sdr яркость">
+                        <strong>Динамический диапазон (HDR)</strong>
+                        <span>Отношение максимальной и минимальной воспринимаемой яркости в сцене или изображении.</span>
+                    </a>
+                    <a href="texture-filtering.html#tf-glossary" class="quick-term-card" data-term="мипмаппинг mipmap уровень детализации lod">
+                        <strong>Мипмаппинг (Mipmapping)</strong>
+                        <span>Предварительно рассчитанная пирамида уменьшенных копий текстуры для ускорения выборки.</span>
+                    </a>
+                    <a href="Kur_Dithering.html#kernels-section" class="quick-term-card is-extra-term" data-term="диффузия ошибки флойд стейнберг матрица">
+                        <strong>Диффузия ошибки</strong>
+                        <span>Перенос погрешности округления текущего пикселя на соседние ещё не обработанные пиксели.</span>
+                    </a>
+                    <a href="color-quantization.html#cq-algorithms" class="quick-term-card is-extra-term" data-term="медианное сечение median cut куб цветов">
+                        <strong>Медианное сечение (Median Cut)</strong>
+                        <span>Разбиение цветового пространства по медиане распределения с шагом по оси наибольшего разброса.</span>
+                    </a>
+                    <a href="color-quantization.html#cq-glossary" class="quick-term-card is-extra-term" data-term="постеризация posterization тональные переходы">
+                        <strong>Постеризация (Posterization)</strong>
+                        <span>Резкое сокращение числа тональных переходов с образованием плоских цветовых ступеней.</span>
+                    </a>
+                    <a href="tone-mapping.html#tm-problem" class="quick-term-card is-extra-term" data-term="отсечение светов clipping блики hdr">
+                        <strong>Отсечение светов (Clipping)</strong>
+                        <span>Потеря деталей в ярких областях при жёстком ограничении значений выше предела дисплея.</span>
+                    </a>
+                    <a href="tone-mapping.html#tm-glossary" class="quick-term-card is-extra-term" data-term="гамма-коррекция srgb oetf кривая">
+                        <strong>Гамма-коррекция (sRGB)</strong>
+                        <span>Нелинейное кодирование яркости, согласующее уровни сигнала с восприятием зрения.</span>
+                    </a>
+                    <a href="texture-filtering.html#tf-modes" class="quick-term-card is-extra-term" data-term="анизотропная фильтрация anisotropic наклон">
+                        <strong>Анизотропная фильтрация</strong>
+                        <span>Выборка вдоль главной оси проекции при наклоне поверхности для сохранения резкости текстур.</span>
+                    </a>
+                    <a href="color-quantization.html#cq-glossary" class="quick-term-card is-extra-term" data-term="ошибка квантования цвета вектор rgb палитра">
+                        <strong>Ошибка квантования цвета</strong>
+                        <span>Разница между исходным цветом пикселя и ближайшим доступным значением из таблицы палитры.</span>
+                    </a>
+                    <a href="color-quantization.html#cq-glossary" class="quick-term-card is-extra-term" data-term="перцептивная равномерность cie lab oklab delta e">
+                        <strong>Перцептивная равномерность</strong>
+                        <span>Свойство цветового пространства, при котором геометрическое расстояние согласуется с восприятием зрения.</span>
+                    </a>
+                    <a href="tone-mapping.html#tm-glossary" class="quick-term-card is-extra-term" data-term="плечо кривой shoulder roll-off блики hdr">
+                        <strong>Плечо кривой (Shoulder)</strong>
+                        <span>Верхний участок тоновой кривой, плавно сжимающий яркие блики перед границей белого цвета.</span>
+                    </a>
+                    <a href="antialiasing.html#aa-glossary" class="quick-term-card is-extra-term" data-term="субпиксельная выборка subpixel sampling msaa ssaa">
+                        <strong>Субпиксельная выборка</strong>
+                        <span>Оценка покрытия или цвета в нескольких смещённых точках внутри одного пикселя с усреднением.</span>
+                    </a>
+                    <a href="antialiasing.html#aa-glossary" class="quick-term-card is-extra-term" data-term="векторы движения motion vectors taa история кадров">
+                        <strong>Векторы движения (Motion Vectors)</strong>
+                        <span>Буфер смещений пикселей между кадрами для корректного накопления истории в темпоральном AA.</span>
+                    </a>
+                    <a href="antialiasing.html#aa-glossary" class="quick-term-card is-extra-term" data-term="гостинг temporal ghosting шлейф taa">
+                        <strong>Гостинг (Temporal Ghosting)</strong>
+                        <span>Артефакт в виде полупрозрачного шлейфа за быстро движущимися объектами при сбое репроецирования.</span>
+                    </a>
+                </div>
+            </section>
+        </main>
+
+        <!-- БЛОК E: Справка о структуре портала -->
+        <aside class="sidebar-e block-e">
+            <h2>О структуре справочника</h2>
+            <div class="info-grid">
+                <div class="sidebar-box">
+                    <h4>Единый подход к разбору</h4>
+                    <p>Каждая статья глоссария включает физическую и математическую постановку задачи, сравнение алгоритмов и наглядные визуальные примеры.</p>
+                </div>
+                <div class="sidebar-box">
+                    <h4>Персонализация интерфейса</h4>
+                    <p>Через кнопку «Настройки» в верхней панели можно переключить светлую и тёмную тему, изменить кегль текста или отключить анимации.</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ФУТЕР (2 секции, единый с Kur_Dithering.html) -->
+        <footer class="site-footer">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>О проекте</h3>
+                    <p>Электронный глоссарий приёмов компьютерной графики: справочные материалы, интерактивные схемы алгоритмов и визуальные примеры обработки изображений.</p>
+                    <div class="social-links-wrapper">
+                        <p class="social-title">Материалы и ресурсы:</p>
+                        <div class="social-buttons-row">
+                            <a href="https://youtube.com" target="_blank" rel="noopener" class="social-btn" title="Видеолекции" aria-label="YouTube">
+                                <span class="social-icon">▶</span>
+                            </a>
+                            <a href="https://github.com" target="_blank" rel="noopener" class="social-btn" title="Репозиторий проекта" aria-label="GitHub">
+                                <span class="social-icon">&lt;/&gt;</span>
+                            </a>
+                            <a href="https://t.me" target="_blank" rel="noopener" class="social-btn" title="Канал ЦОС" aria-label="Telegram">
+                                <span class="social-icon">✈</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3 id="author-contacts">Контакты автора</h3>
+                    <address>
+                        <p>Курсовая работа выполнена в учебных целях (МИРЭА).</p>
+                        <p>Телефон: <a href="tel:+79991111111" class="footer-inline-link">+7 (999) 111-11-11</a></p>
+                        <p>Почта: <a href="mailto:student@edu.mirea.ru" class="footer-inline-link">student@edu.mirea.ru</a></p>
+                    </address>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 ЦОС Портал — Электронный глоссарий приёмов компьютерной графики. Все права защищены.</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Кнопка наверх -->
+    <div class="floating-controls">
+        <aside class="sticky-arrow-box">
+            <a href="#page-top" class="arrow-link" title="Наверх" aria-label="Наверх">▲</a>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

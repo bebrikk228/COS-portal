@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="Pictures/Dithered_bgw.png" type="image/x-icon">
+    <title>Anti-Aliasing (Сглаживание) — Электронный глоссарий компьютерной графики</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="page-top">
+
+    <div class="page-container">
+
+        <!-- БЛОК A: Шапка сайта -->
+        <header class="site-header block-a" id="site-header">
+            <a href="index.html" class="logo" title="Перейти на главную страницу">
+                <img src="Pictures/Dithered_bgw.png" alt="Логотип ЦОС Портал">
+                <span>ЦОС Портал</span>
+            </a>
+
+            <button type="button" id="burger-btn" class="burger-icon" aria-label="Открыть меню навигации" aria-expanded="false" aria-controls="main-nav">
+                <span></span>
+            </button>
+
+            <nav class="main-navigation" id="main-nav">
+                <ul class="nav-list">
+                    <li class="nav-item has-dropdown">
+                        <button type="button" class="nav-action-btn dropdown-trigger" aria-expanded="false" aria-controls="glossary-menu">
+                            <span>Глоссарий</span>
+                            <span class="chevron" aria-hidden="true">▾</span>
+                        </button>
+                        <div class="nav-dropdown glossary-dropdown" id="glossary-menu" role="menu">
+                            <div class="dropdown-section-title">Основные статьи раздела</div>
+                            <ul class="dropdown-articles-list">
+                                <li>
+                                    <a href="Kur_Dithering.html" class="dropdown-article-link">
+                                        <span class="article-name">Dithering (Дизеринг)</span>
+                                        <span class="article-tag">Растр</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="color-quantization.html" class="dropdown-article-link">
+                                        <span class="article-name">Квантование цвета</span>
+                                        <span class="article-tag">Палитры</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="tone-mapping.html" class="dropdown-article-link">
+                                        <span class="article-name">Tone Mapping (Тоновое отображение)</span>
+                                        <span class="article-tag">HDR → SDR</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="texture-filtering.html" class="dropdown-article-link">
+                                        <span class="article-name">Фильтрация текстур</span>
+                                        <span class="article-tag">Mipmap</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="antialiasing.html" class="dropdown-article-link is-current" aria-current="page">
+                                        <span class="article-name">Anti-Aliasing (Сглаживание)</span>
+                                        <span class="article-tag">Текущая</span>
+                                    </a>
+                                </li>
+                            </ul>
+                            <div class="dropdown-footer">
+                                <a href="index.html" class="dropdown-all-btn">Полный список статей →</a>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="nav-item has-dropdown">
+                        <button type="button" class="nav-action-btn dropdown-trigger" aria-expanded="false" aria-controls="settings-menu">
+                            <span>Настройки</span>
+                            <span class="chevron" aria-hidden="true">▾</span>
+                        </button>
+                        <div class="nav-dropdown settings-dropdown" id="settings-menu">
+                            <div class="dropdown-section-title">Внешний вид и отображение</div>
+
+                            <div class="setting-row">
+                                <span class="setting-label">Тема оформления</span>
+                                <div class="segmented-control" role="group" aria-label="Выбор темы">
+                                    <button type="button" class="seg-btn is-active" data-theme-value="light">Светлая</button>
+                                    <button type="button" class="seg-btn" data-theme-value="dark">Тёмная</button>
+                                </div>
+                            </div>
+
+                            <div class="setting-row">
+                                <span class="setting-label">Размер шрифта</span>
+                                <div class="segmented-control" role="group" aria-label="Размер шрифта">
+                                    <button type="button" class="seg-btn" data-font-value="small">A−</button>
+                                    <button type="button" class="seg-btn is-active" data-font-value="normal">A</button>
+                                    <button type="button" class="seg-btn" data-font-value="large">A+</button>
+                                </div>
+                            </div>
+
+                            <label class="setting-toggle-row" for="toggle-motion">
+                                <span class="setting-label">Плавные анимации интерфейса</span>
+                                <input type="checkbox" id="toggle-motion" class="switch-input" checked>
+                                <span class="switch-track" aria-hidden="true"></span>
+                            </label>
+
+                            <div class="dropdown-footer">
+                                <button type="button" id="reset-settings-btn" class="reset-settings-btn">Сбросить настройки</button>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- БЛОК B: Основной контент -->
+        <main class="block-b">
+            <div class="cq-hero-banner">
+                <div class="article-meta-bar">
+                    <span class="meta-badge">Категория: Сглаживание и семплинг</span>
+                    <span class="meta-badge">Сложность: Средняя</span>
+                </div>
+                <h1 id="top-heading">Anti-Aliasing (Пространственное и темпоральное сглаживание)</h1>
+                <p class="cq-lead">
+                    <strong>Anti-Aliasing</strong> (англ. <b>anti-aliasing</b> — <i>устранение наложения спектров</i>) — семейство алгоритмов в компьютерной графике и цифровой обработке сигналов, предназначенных для подавления ступенчатых искажений («лесенок») на наклонных границах полигонов и высококонтрастных переходах.
+                </p>
+
+                <nav class="article-toc-bar" aria-label="Содержание статьи">
+                    <a href="#aa-nature">Природа алиасинга</a>
+                    <a href="#aa-methods">Основные методы (SSAA, MSAA, FXAA, TAA)</a>
+                    <a href="#aa-canvas-lab">Интерактивный симулятор сглаживания</a>
+                    <a href="#aa-comparison">Сравнение производительности</a>
+                    <a href="#aa-glossary">Ключевые термины</a>
+                </nav>
+            </div>
+
+            <!-- Раздел 1: Природа алиасинга -->
+            <section id="aa-nature" class="content-section">
+                <h2>Теорема Котельникова — Найквиста и ступенчатость границ</h2>
+                <p>
+                    При растеризации векторной геометрии непрерывный контур треугольника проецируется на регулярную дискретную сетку пикселей. Согласно теореме отсчётов, пространственные частоты, превышающие половину частоты дискретизации пиксельной решётки (предел Найквиста), не могут быть воспроизведены корректно и проявляются в виде ступенчатых границ — <strong>пространственного алиасинга</strong> (jaggies).
+                </p>
+
+                <div class="info-callout">
+                    <span class="callout-tag">Суть подхода</span>
+                    <p>Визуальное сглаживание достигается за счёт оценки <strong>доли покрытия пикселя</strong> геометрическим примитивом и формирования промежуточных полутонов вдоль границы объекта, благодаря чему зрительная система воспринимает контур как непрерывную линию.</p>
+                </div>
+            </section>
+
+            <!-- Раздел 2: Основные методы -->
+            <section id="aa-methods" class="content-section">
+                <h2>Классификация алгоритмов сглаживания</h2>
+                <div class="aa-methods-stack">
+                    <article class="aa-method-card">
+                        <div class="aa-method-head">
+                            <span class="tf-mode-code">SSAA</span>
+                            <h3>Суперсэмплинг (Supersampling Anti-Aliasing)</h3>
+                        </div>
+                        <p>
+                            Сцена рендерится в буфер повышенного разрешения (например, в 2× или 4× больше пикселей), после чего выполняется даунсемплинг с усреднением соседних выборок. Устраняет все виды алиасинга (геометрический, текстурный и шейдерный), но кратно увеличивает нагрузку на пиксельные шейдеры и пропускную способность памяти.
+                        </p>
+                    </article>
+
+                    <article class="aa-method-card">
+                        <div class="aa-method-head">
+                            <span class="tf-mode-code">MSAA</span>
+                            <h3>Мультисэмплинг (Multisample Anti-Aliasing)</h3>
+                        </div>
+                        <p>
+                            Аппаратный метод, при котором тест глубины и покрытия выполняется в нескольких субпиксельных точках внутри пикселя, а пиксельный шейдер запускается только один раз для центра покрытой области. Эффективно сглаживает края полигонов при значительно меньших затратах, чем SSAA.
+                        </p>
+                    </article>
+
+                    <article class="aa-method-card">
+                        <div class="aa-method-head">
+                            <span class="tf-mode-code">FXAA</span>
+                            <h3>Быстрое приближённое сглаживание (Fast Approximate AA)</h3>
+                        </div>
+                        <p>
+                            Полноэкранный постпроцесс-фильтр, анализирующий готовый буфер кадра по локальному контрасту яркости. Алгоритм находит высококонтрастные рёбра и размывает их вдоль направления контура за один проход, практически не снижая частоту кадров, но слегка смягчая мелкий текст и текстуры.
+                        </p>
+                    </article>
+
+                    <article class="aa-method-card">
+                        <div class="aa-method-head">
+                            <span class="tf-mode-code">TAA</span>
+                            <h3>Темпоральное сглаживание (Temporal Anti-Aliasing)</h3>
+                        </div>
+                        <p>
+                            Использует субпиксельное смещение камеры (jitter) от кадра к кадру и объединяет текущий кадр с историей предыдущих кадров с учётом векторов движения (Motion Vectors). Обеспечивает высокое качество на движущихся сценах, но при резком движении может вызывать остаточный шлейф (ghosting).
+                        </p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Раздел 3: Интерактивный симулятор сглаживания на canvas -->
+            <section id="aa-canvas-lab" class="content-section">
+                <h2>Интерактивный симулятор сглаживания на пиксельной сетке</h2>
+                <p class="section-lead-text">
+                    Переключайте режимы сглаживания и угол наклона ребра, чтобы увидеть, как формируются промежуточные оттенки пикселей на границе геометрии (увеличение 12×).
+                </p>
+
+                <div class="aa-lab-panel" id="aa-lab-panel">
+                    <div class="aa-lab-controls">
+                        <div class="cq-control-group">
+                            <span class="cq-control-label">Режим AA:</span>
+                            <div class="segmented-control" role="group" aria-label="Режим сглаживания">
+                                <button type="button" class="seg-btn is-active aa-mode-btn" data-aa="off">Без AA (1×)</button>
+                                <button type="button" class="seg-btn aa-mode-btn" data-aa="msaa4">MSAA 4×</button>
+                                <button type="button" class="seg-btn aa-mode-btn" data-aa="ssaa16">SSAA 16×</button>
+                                <button type="button" class="seg-btn aa-mode-btn" data-aa="fxaa">FXAA (постфильтр)</button>
+                            </div>
+                        </div>
+
+                        <div class="tm-ev-control">
+                            <label for="aa-angle-range" class="cq-control-label">Наклон ребра: <strong id="aa-angle-val">22°</strong></label>
+                            <input type="range" id="aa-angle-range" class="tm-range-input" min="8" max="42" step="2" value="22">
+                        </div>
+                    </div>
+
+                    <div class="aa-lab-workspace">
+                        <div class="aa-canvas-card">
+                            <canvas id="aa-sim-canvas" class="aa-sim-canvas" width="240" height="168" aria-label="Симуляция пиксельной сетки со сглаживанием"></canvas>
+                            <span class="tf-grid-caption">Увеличенная сетка 20×14 пикселей с отображением контура</span>
+                        </div>
+
+                        <div class="aa-lab-details">
+                            <h3 id="aa-sim-title">Без сглаживания (1 выборка на пиксель)</h3>
+                            <p id="aa-sim-desc">
+                                Каждый пиксель проверяется строго в одной центральной точке: он либо полностью закрашивается, либо остаётся фоновым. На наклонной границе видна резкая ступенчатость.
+                            </p>
+                            <div class="kernel-specs">
+                                <span class="spec-pill" id="aa-spec-samples">Выборок на пиксель: 1</span>
+                                <span class="spec-pill" id="aa-spec-cost">Нагрузка GPU: Минимальная</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Раздел 4: Сравнительная таблица -->
+            <section id="aa-comparison" class="content-section">
+                <h2>Сравнительная таблица методов сглаживания</h2>
+                <div class="cq-table-wrap">
+                    <table class="cq-table">
+                        <thead>
+                            <tr>
+                                <th>Алгоритм</th>
+                                <th>Тип обработки</th>
+                                <th>Сглаживание геометрии</th>
+                                <th>Сглаживание шейдеров / бликов</th>
+                                <th>Ресурсоёмкость</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>SSAA 4×</strong></td>
+                                <td>Суперсэмплинг</td>
+                                <td>Максимальное</td>
+                                <td>Да (полное)</td>
+                                <td>Очень высокая</td>
+                            </tr>
+                            <tr>
+                                <td><strong>MSAA 4× / 8×</strong></td>
+                                <td>Аппаратный мультисэмплинг</td>
+                                <td>Высокое</td>
+                                <td>Нет (только края полигонов)</td>
+                                <td>Средняя</td>
+                            </tr>
+                            <tr>
+                                <td><strong>FXAA</strong></td>
+                                <td>Постпроцесс по яркости</td>
+                                <td>Среднее</td>
+                                <td>Частично</td>
+                                <td>Очень низкая</td>
+                            </tr>
+                            <tr>
+                                <td><strong>TAA</strong></td>
+                                <td>Темпоральная аккумуляция</td>
+                                <td>Высокое</td>
+                                <td>Да (с накоплением кадров)</td>
+                                <td>Низкая / средняя</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Ключевые термины темы -->
+            <section id="aa-glossary" class="content-section">
+                <h2>Ключевые термины темы</h2>
+                <dl class="terms-dl">
+                    <dt>Алиасинг (Aliasing / Jaggies)</dt>
+                    <dd>Искажение дискретизированного изображения, проявляющееся в виде ступенчатых границ на наклонных линиях и муара на периодических структурах.</dd>
+
+                    <dt>Субпиксельная выборка (Subpixel Sampling)</dt>
+                    <dd>Оценка цвета или видимости геометрии в нескольких смещённых точках внутри площади одного пикселя с последующим усреднением результата.</dd>
+
+                    <dt>Векторы движения (Motion Vectors)</dt>
+                    <dd>Двумерный буфер смещений пикселей между соседними кадрами, позволяющий темпоральному сглаживанию (TAA) корректно репроецировать историю.</dd>
+
+                    <dt>Гостинг (Temporal Ghosting)</dt>
+                    <dd>Артефакт темпорального сглаживания в виде полупрозрачного шлейфа за быстро движущимися объектами при ошибке отсечения устаревшей истории.</dd>
+                </dl>
+            </section>
+        </main>
+
+        <!-- БЛОК E: Справка -->
+        <aside class="sidebar-e block-e">
+            <h2>Связанные темы и навигация</h2>
+            <div class="info-grid">
+                <div class="sidebar-box">
+                    <h4>Связь с фильтрацией текстур</h4>
+                    <p>Anti-Aliasing устраняет ступенчатость на краях геометрии, а внутри поверхности полигона с алиасингом текстур борется <a href="texture-filtering.html">фильтрация текстур и Mipmap</a>.</p>
+                </div>
+                <div class="sidebar-box">
+                    <h4>Другие статьи глоссария</h4>
+                    <ul>
+                        <li><a href="index.html">Главная страница каталога</a></li>
+                        <li><a href="Kur_Dithering.html">Dithering (Дизеринг)</a></li>
+                        <li><a href="color-quantization.html">Квантование цвета</a></li>
+                        <li><a href="tone-mapping.html">Tone Mapping</a></li>
+                    </ul>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ФУТЕР -->
+        <footer class="site-footer">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>О проекте</h3>
+                    <p>Электронный глоссарий приёмов компьютерной графики: справочные материалы, интерактивные схемы алгоритмов и визуальные примеры обработки изображений.</p>
+                    <div class="social-links-wrapper">
+                        <p class="social-title">Материалы и ресурсы:</p>
+                        <div class="social-buttons-row">
+                            <a href="https://youtube.com" target="_blank" rel="noopener" class="social-btn" title="Видеолекции" aria-label="YouTube">
+                                <span class="social-icon">▶</span>
+                            </a>
+                            <a href="https://github.com" target="_blank" rel="noopener" class="social-btn" title="Репозиторий проекта" aria-label="GitHub">
+                                <span class="social-icon">&lt;/&gt;</span>
+                            </a>
+                            <a href="https://t.me" target="_blank" rel="noopener" class="social-btn" title="Канал ЦОС" aria-label="Telegram">
+                                <span class="social-icon">✈</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3 id="author-contacts">Контакты автора</h3>
+                    <address>
+                        <p>Курсовая работа выполнена в учебных целях (МИРЭА).</p>
+                        <p>Телефон: <a href="tel:+79991111111" class="footer-inline-link">+7 (999) 111-11-11</a></p>
+                        <p>Почта: <a href="mailto:student@edu.mirea.ru" class="footer-inline-link">student@edu.mirea.ru</a></p>
+                    </address>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 ЦОС Портал — Электронный глоссарий приёмов компьютерной графики. Все права защищены.</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <div class="floating-controls">
+        <aside class="sticky-arrow-box">
+            <a href="#page-top" class="arrow-link" title="Наверх" aria-label="Наверх">▲</a>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

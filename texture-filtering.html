@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="Pictures/Dithered_bgw.png" type="image/x-icon">
+    <title>Фильтрация текстур (Texture Filtering) — Электронный глоссарий компьютерной графики</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="page-top">
+
+    <div class="page-container">
+
+        <!-- БЛОК A: Шапка сайта -->
+        <header class="site-header block-a" id="site-header">
+            <a href="index.html" class="logo" title="Перейти на главную страницу">
+                <img src="Pictures/Dithered_bgw.png" alt="Логотип ЦОС Портал">
+                <span>ЦОС Портал</span>
+            </a>
+
+            <button type="button" id="burger-btn" class="burger-icon" aria-label="Открыть меню навигации" aria-expanded="false" aria-controls="main-nav">
+                <span></span>
+            </button>
+
+            <nav class="main-navigation" id="main-nav">
+                <ul class="nav-list">
+                    <li class="nav-item has-dropdown">
+                        <button type="button" class="nav-action-btn dropdown-trigger" aria-expanded="false" aria-controls="glossary-menu">
+                            <span>Глоссарий</span>
+                            <span class="chevron" aria-hidden="true">▾</span>
+                        </button>
+                        <div class="nav-dropdown glossary-dropdown" id="glossary-menu" role="menu">
+                            <div class="dropdown-section-title">Основные статьи раздела</div>
+                            <ul class="dropdown-articles-list">
+                                <li>
+                                    <a href="Kur_Dithering.html" class="dropdown-article-link">
+                                        <span class="article-name">Dithering (Дизеринг)</span>
+                                        <span class="article-tag">Растр</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="color-quantization.html" class="dropdown-article-link">
+                                        <span class="article-name">Квантование цвета</span>
+                                        <span class="article-tag">Палитры</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="tone-mapping.html" class="dropdown-article-link">
+                                        <span class="article-name">Tone Mapping (Тоновое отображение)</span>
+                                        <span class="article-tag">HDR → SDR</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="texture-filtering.html" class="dropdown-article-link is-current" aria-current="page">
+                                        <span class="article-name">Фильтрация текстур</span>
+                                        <span class="article-tag">Текущая</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="antialiasing.html" class="dropdown-article-link">
+                                        <span class="article-name">Anti-Aliasing (Сглаживание)</span>
+                                        <span class="article-tag">Семплинг</span>
+                                    </a>
+                                </li>
+                            </ul>
+                            <div class="dropdown-footer">
+                                <a href="index.html" class="dropdown-all-btn">Полный список статей →</a>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="nav-item has-dropdown">
+                        <button type="button" class="nav-action-btn dropdown-trigger" aria-expanded="false" aria-controls="settings-menu">
+                            <span>Настройки</span>
+                            <span class="chevron" aria-hidden="true">▾</span>
+                        </button>
+                        <div class="nav-dropdown settings-dropdown" id="settings-menu">
+                            <div class="dropdown-section-title">Внешний вид и отображение</div>
+
+                            <div class="setting-row">
+                                <span class="setting-label">Тема оформления</span>
+                                <div class="segmented-control" role="group" aria-label="Выбор темы">
+                                    <button type="button" class="seg-btn is-active" data-theme-value="light">Светлая</button>
+                                    <button type="button" class="seg-btn" data-theme-value="dark">Тёмная</button>
+                                </div>
+                            </div>
+
+                            <div class="setting-row">
+                                <span class="setting-label">Размер шрифта</span>
+                                <div class="segmented-control" role="group" aria-label="Размер шрифта">
+                                    <button type="button" class="seg-btn" data-font-value="small">A−</button>
+                                    <button type="button" class="seg-btn is-active" data-font-value="normal">A</button>
+                                    <button type="button" class="seg-btn" data-font-value="large">A+</button>
+                                </div>
+                            </div>
+
+                            <label class="setting-toggle-row" for="toggle-motion">
+                                <span class="setting-label">Плавные анимации интерфейса</span>
+                                <input type="checkbox" id="toggle-motion" class="switch-input" checked>
+                                <span class="switch-track" aria-hidden="true"></span>
+                            </label>
+
+                            <div class="dropdown-footer">
+                                <button type="button" id="reset-settings-btn" class="reset-settings-btn">Сбросить настройки</button>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- БЛОК B: Основной контент -->
+        <main class="block-b">
+            <div class="cq-hero-banner">
+                <div class="article-meta-bar">
+                    <span class="meta-badge">Категория: Фильтрация и семплинг</span>
+                    <span class="meta-badge">Сложность: Средняя</span>
+                </div>
+                <h1 id="top-heading">Фильтрация текстур (Texture Filtering)</h1>
+                <p class="cq-lead">
+                    <strong>Фильтрация текстур</strong> — совокупность алгоритмов выборки и интерполяции значений из текстурного буфера при отображении на экране в изменённом масштабе или под острым углом зрения.
+                </p>
+
+                <nav class="article-toc-bar" aria-label="Содержание статьи">
+                    <a href="#tf-sampling">Выборка текселей и алиасинг</a>
+                    <a href="#tf-modes">Режимы фильтрации</a>
+                    <a href="#tf-mipmap-lab">Интерактивная пирамида Mipmap</a>
+                    <a href="#tf-anisotropy">Анизотропная фильтрация</a>
+                </nav>
+            </div>
+
+            <!-- Раздел 1: Выборка текселей и алиасинг -->
+            <section id="tf-sampling" class="content-section">
+                <h2>Проблема соответствия пикселей и текселей</h2>
+                <p>
+                    Элемент текстуры называется <strong>текселем</strong> (texel). При проекции текстуры на полигон плотность текселей на экране редко совпадает с плотностью пикселей кадра: при приближении камеры один тексель растягивается на несколько пикселей (<strong>увеличение / magnification</strong>), а при удалении или наклоне поверхности в один пиксель попадает множество текселей (<strong>уменьшение / minification</strong>).
+                </p>
+                <p>
+                    Без предварительного усреднения или интерполяции возникает пространственный алиасинг: мелкие детали мерцают при движении камеры, а края текстур приобретают «лесенку».
+                </p>
+            </section>
+
+            <!-- Раздел 2: Основные режимы фильтрации -->
+            <section id="tf-modes" class="content-section">
+                <h2>Основные режимы интерполяции и фильтрации</h2>
+                <div class="tf-modes-grid">
+                    <div class="tf-mode-card">
+                        <span class="tf-mode-code">NEAREST</span>
+                        <h3>Ближайший сосед (Point Sampling)</h3>
+                        <p>Берётся значение ровно одного текселя с ближайшими координатами. Максимальная скорость, но выраженная пикселизация при увеличении и мерцание вдали.</p>
+                    </div>
+
+                    <div class="tf-mode-card">
+                        <span class="tf-mode-code">BILINEAR</span>
+                        <h3>Билинейная фильтрация</h3>
+                        <p>Выполняется линейная интерполяция по двум осям (U и V) между четырьмя ближайшими текселями. Сглаживает границы при приближении, но не решает алиасинг на дальних планах.</p>
+                    </div>
+
+                    <div class="tf-mode-card">
+                        <span class="tf-mode-code">TRILINEAR</span>
+                        <h3>Трилинейная фильтрация</h3>
+                        <p>Объединяет две билинейные выборки с соседних уровней Mipmap и интерполирует их по степени детализации (LOD), убирая резкую границу между уровнями пирамиды.</p>
+                    </div>
+
+                    <div class="tf-mode-card">
+                        <span class="tf-mode-code">ANISOTROPIC</span>
+                        <h3>Анизотропная фильтрация (AF)</h3>
+                        <p>Учитывает вытянутость области проекции пикселя на наклонной поверхности и берёт серию выборок вдоль главной оси, сохраняя резкость текстур пола, дорог и стен под острыми углами.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Раздел 3: Интерактивный стенд пирамиды Mipmap -->
+            <section id="tf-mipmap-lab" class="content-section">
+                <h2>Интерактивный разбор уровней пирамиды Mipmap</h2>
+                <p class="section-lead-text">
+                    Пирамида Mipmap представляет собой набор последовательно уменьшенных в 2 раза по каждой стороне копий базовой текстуры (от исходного уровня LOD 0). Переключайте уровни, чтобы проследить размер сетки, степень усреднения и долю памяти относительно базового слоя.
+                </p>
+
+                <div class="tf-lab-panel" id="tf-lab-panel">
+                    <div class="tf-lod-tabs" role="group" aria-label="Выбор уровня Mipmap">
+                        <button type="button" class="kernel-tab tf-lod-btn is-active" data-lod="0">LOD 0 (Базовый)</button>
+                        <button type="button" class="kernel-tab tf-lod-btn" data-lod="1">LOD 1 (1/2)</button>
+                        <button type="button" class="kernel-tab tf-lod-btn" data-lod="2">LOD 2 (1/4)</button>
+                        <button type="button" class="kernel-tab tf-lod-btn" data-lod="3">LOD 3 (1/8)</button>
+                    </div>
+
+                    <div class="tf-lab-body">
+                        <div class="tf-grid-preview-wrap">
+                            <div id="tf-texel-grid" class="tf-texel-grid" aria-live="polite"></div>
+                            <span class="tf-grid-caption" id="tf-grid-caption">Сетка 8×8 условных ячеек</span>
+                        </div>
+
+                        <div class="tf-lod-info">
+                            <h3 id="tf-lod-title">Уровень LOD 0 — Полное разрешение текстуры</h3>
+                            <p id="tf-lod-desc">
+                                Исходный уровень детализации без предварительного усреднения. Используется при крупном плане объекта или когда плотность текселей на экране близка к 1:1.
+                            </p>
+                            <div class="kernel-specs">
+                                <span class="spec-pill" id="tf-lod-res">Пример: 1024×1024</span>
+                                <span class="spec-pill" id="tf-lod-mem">Доля памяти: 100% (1/1)</span>
+                                <span class="spec-pill" id="tf-lod-texels">Текселей на пиксель: ~1×1</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Раздел 4: Анизотропная фильтрация и бюджет памяти -->
+            <section id="tf-anisotropy" class="content-section">
+                <h2>Анизотропия и дополнительная память Mipmap</h2>
+                <div class="info-callout">
+                    <span class="callout-tag">Память</span>
+                    <p>Полная цепочка Mipmap добавляет около <strong>33.3%</strong> объёма видеопамяти сверх базовой текстуры (1/4 + 1/16 + 1/64 + ... → 1/3), но существенно снижает число кеш-промахов GPU при рендеринге удалённых объектов.</p>
+                </div>
+                <p>
+                    В отличие от изотропных уровней Mipmap (которые сжимают текстуру одинаково по ширине и высоте), анизотропная фильтрация с коэффициентом 2×, 4×, 8× или 16× позволяет адаптировать область выборки под перспективное искажение, сохраняя чёткость разметки, кирпичной кладки и мелких надписей.
+                </p>
+            </section>
+
+            <!-- Ключевые термины темы -->
+            <section id="tf-glossary" class="content-section">
+                <h2>Ключевые термины темы</h2>
+                <dl class="terms-dl">
+                    <dt>Тексель (Texel)</dt>
+                    <dd>Минимальный элемент двумерной или объёмной текстуры, характеризуемый текстурными координатами (U, V) и значением цвета или параметра.</dd>
+
+                    <dt>LOD (Level of Detail)</dt>
+                    <dd>Уровень детализации текстуры или геометрии, выбираемый в зависимости от расстояния до камеры и степени сжатия проекции на экране.</dd>
+
+                    <dt>Увеличение и уменьшение (Magnification / Minification)</dt>
+                    <dd>Два режима проекции текстуры: при увеличении один тексель покрывает несколько пикселей, при уменьшении — на один пиксель приходится несколько текселей.</dd>
+
+                    <dt>Анизотропия (Anisotropy)</dt>
+                    <dd>Зависимость свойств объекта или фильтрации от направления — в графике означает учёт вытянутости проекции пикселя на наклонной поверхности.</dd>
+                </dl>
+            </section>
+        </main>
+
+        <!-- БЛОК E: Справка -->
+        <aside class="sidebar-e block-e">
+            <h2>Связанные темы и навигация</h2>
+            <div class="info-grid">
+                <div class="sidebar-box">
+                    <h4>Компрессия текстур и палитры</h4>
+                    <p>Для экономии памяти видеокарты текстуры часто сжимают блочными форматами или квантуют — подробнее см. раздел <a href="color-quantization.html">Квантование цвета</a>.</p>
+                </div>
+                <div class="sidebar-box">
+                    <h4>Другие статьи глоссария</h4>
+                    <ul>
+                        <li><a href="index.html">Главная страница каталога</a></li>
+                        <li><a href="Kur_Dithering.html">Dithering (Дизеринг)</a></li>
+                        <li><a href="color-quantization.html">Квантование цвета</a></li>
+                        <li><a href="tone-mapping.html">Tone Mapping</a></li>
+                    </ul>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ФУТЕР -->
+        <footer class="site-footer">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>О проекте</h3>
+                    <p>Электронный глоссарий приёмов компьютерной графики: справочные материалы, интерактивные схемы алгоритмов и визуальные примеры обработки изображений.</p>
+                    <div class="social-links-wrapper">
+                        <p class="social-title">Материалы и ресурсы:</p>
+                        <div class="social-buttons-row">
+                            <a href="https://youtube.com" target="_blank" rel="noopener" class="social-btn" title="Видеолекции" aria-label="YouTube">
+                                <span class="social-icon">▶</span>
+                            </a>
+                            <a href="https://github.com" target="_blank" rel="noopener" class="social-btn" title="Репозиторий проекта" aria-label="GitHub">
+                                <span class="social-icon">&lt;/&gt;</span>
+                            </a>
+                            <a href="https://t.me" target="_blank" rel="noopener" class="social-btn" title="Канал ЦОС" aria-label="Telegram">
+                                <span class="social-icon">✈</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3 id="author-contacts">Контакты автора</h3>
+                    <address>
+                        <p>Курсовая работа выполнена в учебных целях (МИРЭА).</p>
+                        <p>Телефон: <a href="tel:+79991111111" class="footer-inline-link">+7 (999) 111-11-11</a></p>
+                        <p>Почта: <a href="mailto:student@edu.mirea.ru" class="footer-inline-link">student@edu.mirea.ru</a></p>
+                    </address>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 ЦОС Портал — Электронный глоссарий приёмов компьютерной графики. Все права защищены.</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <div class="floating-controls">
+        <aside class="sticky-arrow-box">
+            <a href="#page-top" class="arrow-link" title="Наверх" aria-label="Наверх">▲</a>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

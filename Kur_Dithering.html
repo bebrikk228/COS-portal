@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="Pictures/Dithered_bgw.png" type="image/x-icon">
+    <title>Dithering (Дизеринг) — Электронный глоссарий компьютерной графики</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="page-top">
+
+    <div class="page-container">
+
+        <!-- БЛОК A: Шапка сайта -->
+        <header class="site-header block-a" id="site-header">
+            <a href="index.html" class="logo" title="Перейти на главную страницу">
+                <img src="Pictures/Dithered_bgw.png" alt="Логотип ЦОС Портал">
+                <span>ЦОС Портал</span>
+            </a>
+
+            <button type="button" id="burger-btn" class="burger-icon" aria-label="Открыть меню навигации" aria-expanded="false" aria-controls="main-nav">
+                <span></span>
+            </button>
+
+            <!-- Главное меню навигации -->
+            <nav class="main-navigation" id="main-nav">
+                <ul class="nav-list">
+                    <!-- Выпадающее меню: Глоссарий -->
+                    <li class="nav-item has-dropdown">
+                        <button type="button" class="nav-action-btn dropdown-trigger" aria-expanded="false" aria-controls="glossary-menu">
+                            <span>Глоссарий</span>
+                            <span class="chevron" aria-hidden="true">▾</span>
+                        </button>
+                        <div class="nav-dropdown glossary-dropdown" id="glossary-menu" role="menu">
+                            <div class="dropdown-section-title">Основные статьи раздела</div>
+                            <ul class="dropdown-articles-list">
+                                <li>
+                                    <a href="Kur_Dithering.html" class="dropdown-article-link is-current" aria-current="page">
+                                        <span class="article-name">Dithering (Дизеринг)</span>
+                                        <span class="article-tag">Текущая</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="color-quantization.html" class="dropdown-article-link">
+                                        <span class="article-name">Квантование цвета</span>
+                                        <span class="article-tag">Палитры</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="tone-mapping.html" class="dropdown-article-link">
+                                        <span class="article-name">Tone Mapping (Тоновое отображение)</span>
+                                        <span class="article-tag">HDR → SDR</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="texture-filtering.html" class="dropdown-article-link">
+                                        <span class="article-name">Фильтрация текстур</span>
+                                        <span class="article-tag">Mipmap</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="antialiasing.html" class="dropdown-article-link">
+                                        <span class="article-name">Anti-Aliasing (Сглаживание)</span>
+                                        <span class="article-tag">Семплинг</span>
+                                    </a>
+                                </li>
+                            </ul>
+                            <div class="dropdown-footer">
+                                <a href="index.html" class="dropdown-all-btn">Полный список статей →</a>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- Выпадающее меню: Настройки -->
+                    <li class="nav-item has-dropdown">
+                        <button type="button" class="nav-action-btn dropdown-trigger" aria-expanded="false" aria-controls="settings-menu">
+                            <span>Настройки</span>
+                            <span class="chevron" aria-hidden="true">▾</span>
+                        </button>
+                        <div class="nav-dropdown settings-dropdown" id="settings-menu">
+                            <div class="dropdown-section-title">Внешний вид и отображение</div>
+
+                            <div class="setting-row">
+                                <span class="setting-label">Тема оформления</span>
+                                <div class="segmented-control" role="group" aria-label="Выбор темы">
+                                    <button type="button" class="seg-btn is-active" data-theme-value="light">Светлая</button>
+                                    <button type="button" class="seg-btn" data-theme-value="dark">Тёмная</button>
+                                </div>
+                            </div>
+
+                            <div class="setting-row">
+                                <span class="setting-label">Размер шрифта</span>
+                                <div class="segmented-control" role="group" aria-label="Размер шрифта">
+                                    <button type="button" class="seg-btn" data-font-value="small">A−</button>
+                                    <button type="button" class="seg-btn is-active" data-font-value="normal">A</button>
+                                    <button type="button" class="seg-btn" data-font-value="large">A+</button>
+                                </div>
+                            </div>
+
+                            <label class="setting-toggle-row" for="toggle-motion">
+                                <span class="setting-label">Плавные анимации интерфейса</span>
+                                <input type="checkbox" id="toggle-motion" class="switch-input" checked>
+                                <span class="switch-track" aria-hidden="true"></span>
+                            </label>
+
+                            <div class="dropdown-footer">
+                                <button type="button" id="reset-settings-btn" class="reset-settings-btn">Сбросить настройки</button>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- БЛОК B: Основной контент -->
+        <main class="block-b">
+                <div class="cq-hero-banner">
+                <div class="article-meta-bar">
+                    <span class="meta-badge">Категория: Растровая графика и ЦОС</span>
+                    <span class="meta-badge">Сложность: Базовая</span>
+                </div>
+                <h1 id="top-heading">Dithering (Дизеринг)</h1>
+                <p class="cq-lead">
+                    <strong>Дизеринг</strong> (от англ. <b>dithering</b> — <i>дрожание</i>) — это приём намеренного внесения слабого псевдослучайного или упорядоченного шума в дискретизируемый сигнал перед уменьшением его разрядности. В компьютерной графике метод позволяет имитировать плавные цветовые переходы при ограниченной палитре и устранять резкие ступенчатые границы (<abbr title="Color Banding">бандинг</abbr>).
+                </p>
+
+                <nav class="article-toc-bar" aria-label="Содержание статьи">
+                    <a href="#audio-section">Физическая природа и звук</a>
+                    <a href="#algorithms-section">Алгоритмы диффузии</a>
+                    <a href="#kernels-section">Матрицы весов</a>
+                    <a href="#quantization-section">Основы квантования</a>
+                    <a href="#gallery-section">Примеры в графике</a>
+                </nav>
+            </div>
+
+            <!-- Раздел "Цифровой звук и сигналы" -->
+            <section id="audio-section" class="content-section">
+                <h2>Физическая природа и цифровой звук</h2>
+
+                <div class="info-callout">
+                    <span class="callout-tag">Примечание</span>
+                    <p>Искажения квантования наиболее заметны при низкой разрядности представления данных (например, 8-битное аудио или 1-битная графика).</p>
+                </div>
+
+                <p>
+                    В трактах цифровой обработки сигналов дизеринг разрушает гармоническую корреляцию ошибки квантования со спектром исходной волны. Вместо резких ступенчатых артефактов наблюдатель или слушатель воспринимает равномерный пространственный или спектральный шум. В сочетании с <abbr title="Noise Shaping">нойз-шейпингом</abbr> энергия шума вытесняется в область низкочувствительных для восприятия частот.
+                </p>
+
+                <blockquote>
+                    Применение треугольного распределения вероятности шума (TPDF) амплитудой 2 LSB полностью устраняет модуляцию уровня шума полезным сигналом.
+                </blockquote>
+            </section>
+
+            <!-- Карточки алгоритмов Glassmorphism -->
+            <section id="algorithms-section">
+                <h2>Алгоритмы диффузии и пороговые матрицы</h2>
+                <div class="glass-showcase">
+                    <article class="glass-card-item card-fs">
+                        <div class="glass-card-content">
+                            <div class="card-thumb">
+                                <img src="Pictures/Michelangelo's_David_-_Floyd-Steinberg.png" alt="Алгоритм Флойда-Стейнберга">
+                            </div>
+                            <h3>Флойд — Стейнберг</h3>
+                            <p>Классическая диффузия погрешности по четырёхточечному трафарету. Обеспечивает оптимальный баланс детализации и скорости вычисления полутонов.</p>
+                        </div>
+                    </article>
+
+                    <article class="glass-card-item card-bayer">
+                        <div class="glass-card-content">
+                            <div class="card-thumb">
+                                <img src="Pictures/Michelangelo's_David_-_Bayer.png" alt="Матрица Байера">
+                            </div>
+                            <h3>Матрица Байера</h3>
+                            <p>Упорядоченный дизеринг с пороговой матрицей размерности 4×4 или 8×8, формирующий характерную регулярную сеточную структуру.</p>
+                        </div>
+                    </article>
+
+                    <article class="glass-card-item card-random">
+                        <div class="glass-card-content">
+                            <div class="card-thumb">
+                                <img src="Pictures/Michelangelo's_David_-_ruis.png" alt="Случайный дизеринг">
+                            </div>
+                            <h3>Случайный шум</h3>
+                            <p>Добавление независимого белого шума к значению яркости каждого пикселя перед округлением до ближайшего цвета доступной палитры.</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Интерактивный разбор ядер диффузии ошибки -->
+            <section id="kernels-section">
+                <h2>Ядра распределения ошибки квантования</h2>
+                <div class="section-lead-text">
+                    <p>
+                        При диффузии ошибки разница между исходной яркостью пикселя и выбранным цветом палитры распределяется между соседними ещё не обработанными пикселями согласно весовым коэффициентам ядра. Выберите алгоритм для просмотра матрицы весов:
+                    </p>
+                </div>
+
+                <div class="kernel-explorer">
+                    <div class="kernel-tabs" role="tablist" aria-label="Выбор матрицы диффузии">
+                        <button type="button" class="kernel-tab is-active" role="tab" aria-selected="true" data-kernel="floyd">Флойд — Стейнберг (1/16)</button>
+                        <button type="button" class="kernel-tab" role="tab" aria-selected="false" data-kernel="jarvis">Джарвис — Джудис — Нинке (1/48)</button>
+                        <button type="button" class="kernel-tab" role="tab" aria-selected="false" data-kernel="atkinson">Аткинсон (1/8)</button>
+                    </div>
+
+                    <div class="kernel-viewer">
+                        <div class="kernel-grid-wrapper">
+                            <div id="kernel-matrix-grid" class="kernel-matrix-grid" aria-live="polite"></div>
+                        </div>
+                        <div class="kernel-details">
+                            <h3 id="kernel-title">Матрица Флойда — Стейнберга</h3>
+                            <p id="kernel-desc">Распределяет 100% ошибки квантования между 4 ближайшими соседями (справа и на следующей строке). Делитель ядра равен 16, что позволяет выполнять деление быстрым побитовым сдвигом на 4 бита.</p>
+                            <div class="kernel-specs">
+                                <span class="spec-pill" id="kernel-divisor">Делитель: 16</span>
+                                <span class="spec-pill" id="kernel-energy">Перенос ошибки: 100%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Раздел фильтрации -->
+            <section id="filtering-section">
+                <h2>Методы пространственной фильтрации ошибки</h2>
+                <div class="section-lead-text">
+                    <p>
+                        Выбор геометрии ядра фильтра и траектории обхода растра определяет степень сглаживания полутонов, предотвращая слипание пикселей в однородные монохромные блоки.
+                    </p>
+                </div>
+
+                <div class="filter-trio-row">
+                    <div class="filter-card">
+                        <div class="filter-card-badge">01</div>
+                        <h4>Одномерная диффузия</h4>
+                        <p>Погрешность передаётся только следующему соседнему пикселю в текущей строке растра. Минимальная вычислительная сложность, но склонность к появлению горизонтальных штрихов.</p>
+                    </div>
+
+                    <div class="filter-card">
+                        <div class="filter-card-badge">02</div>
+                        <h4>Матрица Джарвиса</h4>
+                        <p>Расширенный 12-точечный шаблон с весовым делителем 48. Снижает зернистость изображения за счёт распределения энергии ошибки на три последующие строки сканирования.</p>
+                    </div>
+
+                    <div class="filter-card">
+                        <div class="filter-card-badge">03</div>
+                        <h4>Змеевидный обход</h4>
+                        <p>Чередование направления сканирования строк (слева направо и справа налево). Разрушает диагональные червеобразные артефакты, характерные для однонаправленного растра.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Раздел квантования -->
+            <section id="quantization-section">
+                <h2>Параметры и физические основы квантования</h2>
+                <div class="section-lead-text">
+                    <p>
+                        Квантование является необратимой операцией отображения непрерывного или высокоразрядного диапазона величин в конечное множество дискретных уровней.
+                    </p>
+                </div>
+
+                <div class="beam-bento-layout">
+                    <div class="beam-card beam-card-hero">
+                        <div class="beam-card-inner">
+                            <span class="beam-index">01 / КЛЮЧЕВОЙ ПАРАМЕТР</span>
+                            <h3>Шаг квантования (LSB)</h3>
+                            <p>Минимальное приращение амплитуды, соответствующее весу младшего значащего бита. Задаёт теоретический предел отношения мощности сигнала к шуму квантования: SQNR ≈ 6.02 · N + 1.76 дБ, где N — число бит разрядности квантователя.</p>
+                        </div>
+                    </div>
+
+                    <div class="beam-card beam-card-split">
+                        <div class="beam-card-inner">
+                            <span class="beam-index">02 / ЧАСТОТА</span>
+                            <h3>Спектр Найквиста</h3>
+                            <p>Верхняя граничная частота дискретизации, равная половине частоты отсчётов (f<sub>s</sub> / 2). Исключает появление паразитных частот зеркального наложения (алиасинга) в полезной полосе.</p>
+                        </div>
+                    </div>
+
+                    <div class="beam-card beam-card-split">
+                        <div class="beam-card-inner">
+                            <span class="beam-index">03 / СПЕКТР ШУМА</span>
+                            <h3>Noise Shaping</h3>
+                            <p>Формирование спектрального контура шума с помощью фильтра в цепи обратной связи. Смещает мощность шума квантования в область пространственных или звуковых частот, где восприятие наименее чувствительно.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Интерактивный стенд дизеринга на canvas -->
+            <section id="dither-lab-section" class="content-section">
+                <h2>Интерактивный стенд дизеринга</h2>
+                <p class="section-lead-text">
+                    Сравните плавный градиент при снижении глубины квантования с разными режимами дизеринга в реальном времени.
+                </p>
+
+                <div class="dither-lab-panel" id="dither-lab-panel">
+                    <div class="dither-lab-controls">
+                        <div class="cq-control-group">
+                            <span class="cq-control-label">Режим:</span>
+                            <div class="segmented-control" role="group" aria-label="Режим дизеринга">
+                                <button type="button" class="seg-btn is-active dl-mode-btn" data-mode="none">Без дизеринга</button>
+                                <button type="button" class="seg-btn dl-mode-btn" data-mode="random">Случайный</button>
+                                <button type="button" class="seg-btn dl-mode-btn" data-mode="bayer">Bayer 4×4</button>
+                                <button type="button" class="seg-btn dl-mode-btn" data-mode="floyd">Floyd–Steinberg</button>
+                            </div>
+                        </div>
+
+                        <div class="cq-control-group">
+                            <span class="cq-control-label">Уровней яркости:</span>
+                            <div class="segmented-control" role="group" aria-label="Число уровней квантования">
+                                <button type="button" class="seg-btn dl-levels-btn" data-levels="2">2 (1-бит)</button>
+                                <button type="button" class="seg-btn is-active dl-levels-btn" data-levels="4">4 (2-бит)</button>
+                                <button type="button" class="seg-btn dl-levels-btn" data-levels="8">8 (3-бит)</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dither-lab-body">
+                        <div class="dither-canvas-wrap">
+                            <canvas id="dither-preview-canvas" class="dither-canvas" width="240" height="96" aria-label="Пример градиента с дизерингом"></canvas>
+                        </div>
+                        <div class="dither-lab-info">
+                            <h3 id="dl-mode-title">Без дизеринга (жёсткое квантование)</h3>
+                            <p id="dl-mode-desc">
+                                Яркость округляется напрямую к ближайшему доступному уровню, из-за чего на градиенте образуются чёткие ступенчатые полосы (бандинг).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Галерея -->
+            <section id="gallery-section">
+                <h2>Примеры применения в растровой графике</h2>
+                <div class="image-switcher-gallery" id="image-switcher-gallery">
+                    <div class="gallery-stage">
+                        <img
+                            id="gallery-main-img"
+                            src="Pictures/Dithering_ex_1.png"
+                            alt="Дизеринг моста"
+                        >
+                        <div class="gallery-stage-caption">
+                            <span id="gallery-main-caption">Дизеринг моста</span>
+                        </div>
+                    </div>
+
+                    <div class="gallery-thumbnails" id="gallery-thumbnails" role="list">
+                        <button
+                            type="button"
+                            class="gallery-thumb-btn is-active"
+                            data-src="Pictures/Dithering_ex_1.png"
+                            data-caption="Дизеринг моста"
+                            aria-label="Дизеринг моста"
+                        >
+                            <img src="Pictures/Dithering_ex_1.png" alt="Дизеринг моста">
+                        </button>
+                        <button
+                            type="button"
+                            class="gallery-thumb-btn"
+                            data-src="Pictures/Dithering_ex_2.jpeg"
+                            data-caption="Дизеринг вагона"
+                            aria-label="Дизеринг вагона"
+                        >
+                            <img src="Pictures/Dithering_ex_2.jpeg" alt="Дизеринг вагона">
+                        </button>
+                        <button
+                            type="button"
+                            class="gallery-thumb-btn"
+                            data-src="Pictures/Dithering_ex_3.png"
+                            data-caption="Дизеринг кота"
+                            aria-label="Дизеринг кота"
+                        >
+                            <img src="Pictures/Dithering_ex_3.png" alt="Дизеринг кота">
+                        </button>
+                        <button
+                            type="button"
+                            class="gallery-thumb-btn"
+                            data-src="Pictures/Dithering_ex_4.png"
+                            data-caption="Дизеринг моста в тумане"
+                            aria-label="Дизеринг моста в тумане"
+                        >
+                            <img src="Pictures/Dithering_ex_4.png" alt="Дизеринг моста в тумане">
+                        </button>
+                    </div>
+                </div>
+
+                <div class="dither-feedback-bar">
+                    <div class="feedback-info">
+                        <span class="feedback-label">Оценка полезности статьи и наглядности примеров:</span>
+                    </div>
+                    <div class="feedback-actions">
+                        <button type="button" id="like-btn" class="like-toggle-btn" aria-pressed="false">
+                            <span class="like-heart" aria-hidden="true">♡</span>
+                            <span class="like-text">Полезно</span>
+                            <span id="like-count" class="like-count">1</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Глоссарий терминов -->
+            <section id="glossary-section">
+                <h2>Ключевые термины темы</h2>
+                <dl class="terms-dl">
+                    <dt>Шум квантования</dt>
+                    <dd>Погрешность, возникающая при округлении непрерывного или многоразрядного значения сигнала до ближайшего дискретного уровня.</dd>
+
+                    <dt>Нойз-шейпинг (Noise Shaping)</dt>
+                    <dd>Технология перераспределения спектральной плотности шума квантования в область менее заметных для глаза или уха частот.</dd>
+
+                    <dt>Бандинг (Color Banding)</dt>
+                    <dd>Визуальный артефакт в виде резких ступенчатых полос на градиентах, возникающий при недостаточной глубине цвета без дизеринга.</dd>
+
+                    <dt>Индексированная палитра</dt>
+                    <dd>Способ хранения растровых изображений (например, в формате GIF или PNG-8), где каждый пиксель хранит ссылку на цвет из фиксированной таблицы.</dd>
+                </dl>
+            </section>
+        </main>
+
+        <!-- БЛОК E: Информация -->
+        <aside class="sidebar-e block-e">
+            <h2>Справочная сводка</h2>
+            <div class="info-grid">
+                <div class="sidebar-box">
+                    <h4>Применение в графике</h4>
+                    <p>Дизеринг применяется при экспорте в индексированные форматы (GIF, PNG-8), в ретро-рендеринге, полиграфии и для устранения бандинга в 8-битных шейдерах.</p>
+                </div>
+                <div class="sidebar-box">
+                    <h4>Навигация по статье</h4>
+                    <ul>
+                        <li><a href="#audio-section">Физическая природа и звук</a></li>
+                        <li><a href="#algorithms-section">Алгоритмы диффузии</a></li>
+                        <li><a href="#kernels-section">Матрицы весов ошибки</a></li>
+                        <li><a href="#gallery-section">Примеры в растровой графике</a></li>
+                    </ul>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ФУТЕР -->
+        <footer class="site-footer">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>О проекте</h3>
+                    <p>Электронный глоссарий приёмов компьютерной графики: справочные материалы, интерактивные схемы алгоритмов и визуальные примеры обработки изображений.</p>
+                    <div class="social-links-wrapper">
+                        <p class="social-title">Материалы и ресурсы:</p>
+                        <div class="social-buttons-row">
+                            <a href="https://youtube.com" target="_blank" rel="noopener" class="social-btn" title="Видеолекции" aria-label="YouTube">
+                                <span class="social-icon">▶</span>
+                            </a>
+                            <a href="https://github.com" target="_blank" rel="noopener" class="social-btn" title="Репозиторий проекта" aria-label="GitHub">
+                                <span class="social-icon">&lt;/&gt;</span>
+                            </a>
+                            <a href="https://t.me" target="_blank" rel="noopener" class="social-btn" title="Канал ЦОС" aria-label="Telegram">
+                                <span class="social-icon">✈</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3 id="author-contacts">Контакты автора</h3>
+                    <address>
+                        <p>Курсовая работа выполнена в учебных целях (МИРЭА).</p>
+                        <p>Телефон: <a href="tel:+79991111111" class="footer-inline-link">+7 (999) 111-11-11</a></p>
+                        <p>Почта: <a href="mailto:student@edu.mirea.ru" class="footer-inline-link">student@edu.mirea.ru</a></p>
+                    </address>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 ЦОС Портал — Электронный глоссарий приёмов компьютерной графики. Все права защищены.</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Кнопка наверх -->
+    <div class="floating-controls">
+        <aside class="sticky-arrow-box">
+            <a href="#page-top" class="arrow-link" title="Наверх" aria-label="Наверх">▲</a>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

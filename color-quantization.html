@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="Pictures/Dithered_bgw.png" type="image/x-icon">
+    <title>Квантование цвета — Электронный глоссарий компьютерной графики</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="page-top">
+
+    <div class="page-container">
+
+        <!-- БЛОК A: Шапка сайта -->
+        <header class="site-header block-a" id="site-header">
+            <a href="index.html" class="logo" title="Перейти на главную страницу">
+                <img src="Pictures/Dithered_bgw.png" alt="Логотип ЦОС Портал">
+                <span>ЦОС Портал</span>
+            </a>
+
+            <button type="button" id="burger-btn" class="burger-icon" aria-label="Открыть меню навигации" aria-expanded="false" aria-controls="main-nav">
+                <span></span>
+            </button>
+
+            <nav class="main-navigation" id="main-nav">
+                <ul class="nav-list">
+                    <li class="nav-item has-dropdown">
+                        <button type="button" class="nav-action-btn dropdown-trigger" aria-expanded="false" aria-controls="glossary-menu">
+                            <span>Глоссарий</span>
+                            <span class="chevron" aria-hidden="true">▾</span>
+                        </button>
+                        <div class="nav-dropdown glossary-dropdown" id="glossary-menu" role="menu">
+                            <div class="dropdown-section-title">Основные статьи раздела</div>
+                            <ul class="dropdown-articles-list">
+                                <li>
+                                    <a href="Kur_Dithering.html" class="dropdown-article-link">
+                                        <span class="article-name">Dithering (Дизеринг)</span>
+                                        <span class="article-tag">Растр</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="color-quantization.html" class="dropdown-article-link is-current" aria-current="page">
+                                        <span class="article-name">Квантование цвета</span>
+                                        <span class="article-tag">Текущая</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="tone-mapping.html" class="dropdown-article-link">
+                                        <span class="article-name">Tone Mapping (Тоновое отображение)</span>
+                                        <span class="article-tag">HDR → SDR</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="texture-filtering.html" class="dropdown-article-link">
+                                        <span class="article-name">Фильтрация текстур</span>
+                                        <span class="article-tag">Mipmap</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="antialiasing.html" class="dropdown-article-link">
+                                        <span class="article-name">Anti-Aliasing (Сглаживание)</span>
+                                        <span class="article-tag">Семплинг</span>
+                                    </a>
+                                </li>
+                            </ul>
+                            <div class="dropdown-footer">
+                                <a href="index.html" class="dropdown-all-btn">Полный список статей →</a>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="nav-item has-dropdown">
+                        <button type="button" class="nav-action-btn dropdown-trigger" aria-expanded="false" aria-controls="settings-menu">
+                            <span>Настройки</span>
+                            <span class="chevron" aria-hidden="true">▾</span>
+                        </button>
+                        <div class="nav-dropdown settings-dropdown" id="settings-menu">
+                            <div class="dropdown-section-title">Внешний вид и отображение</div>
+
+                            <div class="setting-row">
+                                <span class="setting-label">Тема оформления</span>
+                                <div class="segmented-control" role="group" aria-label="Выбор темы">
+                                    <button type="button" class="seg-btn is-active" data-theme-value="light">Светлая</button>
+                                    <button type="button" class="seg-btn" data-theme-value="dark">Тёмная</button>
+                                </div>
+                            </div>
+
+                            <div class="setting-row">
+                                <span class="setting-label">Размер шрифта</span>
+                                <div class="segmented-control" role="group" aria-label="Размер шрифта">
+                                    <button type="button" class="seg-btn" data-font-value="small">A−</button>
+                                    <button type="button" class="seg-btn is-active" data-font-value="normal">A</button>
+                                    <button type="button" class="seg-btn" data-font-value="large">A+</button>
+                                </div>
+                            </div>
+
+                            <label class="setting-toggle-row" for="toggle-motion">
+                                <span class="setting-label">Плавные анимации интерфейса</span>
+                                <input type="checkbox" id="toggle-motion" class="switch-input" checked>
+                                <span class="switch-track" aria-hidden="true"></span>
+                            </label>
+
+                            <div class="dropdown-footer">
+                                <button type="button" id="reset-settings-btn" class="reset-settings-btn">Сбросить настройки</button>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- БЛОК B: Основной контент (компоновка с оглавлением-полосой и интерактивным расчётом палитры) -->
+        <main class="block-b">
+            <div class="cq-hero-banner">
+                <div class="article-meta-bar">
+                    <span class="meta-badge">Категория: Растр и палитры</span>
+                    <span class="meta-badge">Сложность: Средняя</span>
+                </div>
+                <h1 id="top-heading">Квантование цвета (Color Quantization)</h1>
+                <p class="cq-lead">
+                    Процесс сокращения числа различных цветов в растровом изображении при переходе от многоразрядного представления (например, 24-битного TrueColor) к компактной палитре фиксированного размера.
+                </p>
+
+                <!-- Внутренняя навигация по разделам статьи -->
+                <nav class="article-toc-bar" aria-label="Содержание статьи">
+                    <a href="#cq-overview">Суть метода</a>
+                    <a href="#cq-algorithms">Алгоритмы выбора палитры</a>
+                    <a href="#cq-calculator">Расчёт палитры и памяти</a>
+                    <a href="#cq-comparison">Сравнение подходов</a>                  
+                    <a href="#cq-spaces">Цветовые пространства</a>
+
+                </nav>
+            </div>
+
+            <!-- Раздел 1: Суть метода -->
+            <section id="cq-overview" class="content-section">
+                <h2>Суть квантования цвета и модель CLUT</h2>
+                <p>
+                    В несжатом 24-битном представлении (по 8 бит на каналы R, G и B) каждый пиксель может принимать одно из 16 777 216 значений. Для задач сжатия данных, передачи по каналам с ограниченной пропускной способностью или работы с аппаратной таблицей цветов (<abbr title="Color Look-Up Table">CLUT</abbr>) исходное цветовое пространство проецируется на меньшее множество представимых оттенков.
+                </p>
+                <p>
+                    Задача квантования делится на два этапа: <strong>формирование палитры</strong> (выбор представительных точек в трёхмерном цветовом пространстве) и <strong>сопоставление пикселей</strong> (подбор ближайшего цвета из таблицы для каждого элемента изображения, часто в связке с дизерингом).
+                </p>
+                <div class="info-callout">
+                    <span class="callout-tag">Метрика точности</span>
+                    <p>Оценка качества квантования выполняется в перцептивно равномерных пространствах <strong>CIE LAB</strong> или <strong>OKLab</strong> с использованием метрики цветового различия <strong>ΔE</strong>, так как евклидово расстояние в модели sRGB не отражает реальную чувствительность человеческого зрения к оттенкам зелёного и синего.</p>
+                </div>
+
+                <p>
+                    Выбор алгоритма построения палитры зависит от характера изображения: для плавных фотографических градиентов критически важна плотность выборки в средних тонах, тогда как для интерфейсной графики и спрайтов необходимо точное сохранение редких, но контрастных акцентных цветов (например, элементов текста или бликов).
+                </p>
+            </section>
+
+            <!-- Раздел 2: Алгоритмы -->
+            <section id="cq-algorithms" class="content-section">
+                <h2>Основные алгоритмы формирования палитры</h2>
+                <div class="cq-algo-list">
+                    <div class="cq-algo-row">
+                        <span class="cq-algo-code">01</span>
+                        <div class="cq-algo-body">
+                            <h3>Медианное сечение (Median Cut)</h3>
+                            <p>Пространство цветов рассматривается как параллелепипед по осям R, G и B. На каждом шаге выбирается ось с наибольшим разбросом значений, блок делится по медиане распределения пикселей, и процесс повторяется до получения нужного числа ячеек.</p>
+                        </div>
+                    </div>
+
+                    <div class="cq-algo-row">
+                        <span class="cq-algo-code">02</span>
+                        <div class="cq-algo-body">
+                            <h3>Октогональное дерево (Octree)</h3>
+                            <p>Цветовой куб рекурсивно разбивается на 8 подоктантов на каждом уровне глубины. При превышении лимита цветов наименее значимые ветви дерева сворачиваются в родительские узлы, что даёт высокую скорость и малый расход памяти.</p>
+                        </div>
+                    </div>
+
+                    <div class="cq-algo-row">
+                        <span class="cq-algo-code">03</span>
+                        <div class="cq-algo-body">
+                            <h3>Кластеризация K-Means</h3>
+                            <p>Итеративно уточняет центроиды цветовых кластеров так, чтобы минимизировать суммарное евклидово или перцептивное расстояние от пикселей до ближайшего центра палитры. Обеспечивает высокое качество, но требует больше вычислений.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Раздел 3: Цветовые пространства и этапы пайплайна -->
+            <section id="cq-spaces" class="content-section">
+                <h2>Этапы пайплайна и выбор цветового пространства</h2>
+                <p class="section-lead-text">
+                    Перед запуском кластеризации или разбиения цветового куба исходные данные проходят предварительную подготовку, напрямую влияющую на итоговую точность палитры.
+                </p>
+
+                <div class="filter-trio-row">
+                    <div class="filter-card">
+                        <div class="filter-card-badge">01</div>
+                        <h4>Линеаризация гаммы</h4>
+                        <p>Перевод значений из нелинейного пространства sRGB в линейное световое пространство устраняет смещение яркости при вычислении средних цветов кластеров.</p>
+                    </div>
+
+                    <div class="filter-card">
+                        <div class="filter-card-badge">02</div>
+                        <h4>Взвешивание каналов</h4>
+                        <p>Учёт чувствительности зрения (коэффициенты яркости Y ≈ 0.2126·R + 0.7152·G + 0.0722·B) предотвращает деградацию оттенков кожи и мягких теней.</p>
+                    </div>
+
+                    <div class="filter-card">
+                        <div class="filter-card-badge">03</div>
+                        <h4>Индексация и дизеринг</h4>
+                        <p>На финальном проходе каждому пикселю присваивается индекс ближайшего цвета из CLUT, а ошибка округления передаётся соседям методом диффузии.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Раздел 4: Интерактивный калькулятор палитры -->
+            <section id="cq-calculator" class="content-section">
+                <h2>Интерактивный расчёт палитры и объёма индексации</h2>
+                <p class="section-lead-text">
+                    Выберите глубину индексации (бит на пиксель) и разрешение изображения, чтобы оценить объём таблицы цветов и индексного растра.
+                </p>
+
+                <div class="cq-calc-panel">
+                    <div class="cq-calc-controls">
+                        <div class="cq-control-group">
+                            <span class="cq-control-label">Разрядность индекса</span>
+                            <div class="segmented-control" role="group" aria-label="Разрядность индекса цвета">
+                                <button type="button" class="seg-btn cq-bit-btn" data-bits="2">2 бит (4 цв.)</button>
+                                <button type="button" class="seg-btn cq-bit-btn" data-bits="4">4 бит (16 цв.)</button>
+                                <button type="button" class="seg-btn is-active cq-bit-btn" data-bits="8">8 бит (256 цв.)</button>
+                            </div>
+                        </div>
+
+                        <div class="cq-control-group">
+                            <label for="cq-res-select" class="cq-control-label">Разрешение кадра</label>
+                            <select id="cq-res-select" class="cq-select">
+                                <option value="320x240">320 × 240 (QVGA)</option>
+                                <option value="640x480" selected>640 × 480 (VGA)</option>
+                                <option value="1280x720">1280 × 720 (HD)</option>
+                                <option value="1920x1080">1920 × 1080 (Full HD)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="cq-metrics-strip" id="cq-metrics-strip" aria-live="polite">
+                        <div class="cq-metric-box">
+                            <span class="cq-metric-title">Цветов в палитре</span>
+                            <strong id="cq-palette-size">256</strong>
+                        </div>
+                        <div class="cq-metric-box">
+                            <span class="cq-metric-title">Размер CLUT (RGB, 3 Б/цв.)</span>
+                            <strong id="cq-clut-bytes">768 Б</strong>
+                        </div>
+                        <div class="cq-metric-box">
+                            <span class="cq-metric-title">Индексный слой</span>
+                            <strong id="cq-index-size">300.0 КБ</strong>
+                        </div>
+                        <div class="cq-metric-box">
+                            <span class="cq-metric-title">Экономия vs 24-бит</span>
+                            <strong id="cq-savings-pct">66.7%</strong>
+                        </div>
+                    </div>
+
+                    <!-- Визуальная шкала градаций выбранной палитры -->
+                    <div class="cq-swatches-wrap">
+                        <span class="cq-swatches-caption">Пример дискретной шкалы уровней яркости:</span>
+                        <div class="cq-swatches-bar" id="cq-swatches-bar" aria-hidden="true"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Раздел 5: Сравнительная таблица -->
+            <section id="cq-comparison" class="content-section">
+                <h2>Сравнение методов квантования</h2>
+                <div class="cq-table-wrap">
+                    <table class="cq-table">
+                        <thead>
+                            <tr>
+                                <th>Метод</th>
+                                <th>Скорость</th>
+                                <th>Точность палитры</th>
+                                <th>Типичное применение</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Фиксированная палитра</strong></td>
+                                <td>Максимальная</td>
+                                <td>Зависит от сцены</td>
+                                <td>Ретро-графика, системные палитры</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Median Cut</strong></td>
+                                <td>Высокая</td>
+                                <td>Хорошая</td>
+                                <td>GIF / PNG-8, веб-графика</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Octree</strong></td>
+                                <td>Высокая</td>
+                                <td>Хорошая / гибкая</td>
+                                <td>Интерактивная обработка, спрайты</td>
+                            </tr>
+                            <tr>
+                                <td><strong>K-Means</strong></td>
+                                <td>Ниже средней</td>
+                                <td>Высокая</td>
+                                <td>Офлайн-подготовка каталогов и текстур</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Ключевые термины темы -->
+            <section id="cq-glossary" class="content-section">
+                <h2>Ключевые термины темы</h2>
+                <dl class="terms-dl">
+                    <dt>CLUT (Color Look-Up Table)</dt>
+                    <dd>Таблица соответствия, связывающая целочисленный индекс пикселя (от 0 до 2<sup>N</sup> − 1) с полным 24-битным значением цвета RGB.</dd>
+
+                    <dt>Ошибка квантования цвета</dt>
+                    <dd>Разница (вектор смещения в цветовом пространстве) между исходным цветом пикселя и ближайшим доступным цветом из сформированной палитры.</dd>
+
+                    <dt>Перцептивная равномерность (CIE LAB / OKLab)</dt>
+                    <dd>Свойство цветового пространства, при котором одинаковое геометрическое расстояние между двумя точками воспринимается глазом как одинаковое различие оттенков.</dd>
+
+                    <dt>Постеризация (Posterization)</dt>
+                    <dd>Эффект резкого сокращения числа тональных переходов, при котором плавные градиенты превращаются в набор однородных цветовых областей.</dd>
+                </dl>
+            </section>
+        </main>
+
+        <!-- БЛОК E: Справка -->
+        <aside class="sidebar-e block-e">
+            <h2>Связанные темы и навигация</h2>
+            <div class="info-grid">
+                <div class="sidebar-box">
+                    <h4>Связь с дизерингом</h4>
+                    <p>После выбора палитры квантования часто подключают <a href="Kur_Dithering.html">дизеринг</a>, чтобы сгладить переход между соседними цветами таблицы.</p>
+                </div>
+                <div class="sidebar-box">
+                    <h4>Другие статьи глоссария</h4>
+                    <ul>
+                        <li><a href="index.html">Главная страница каталога</a></li>
+                        <li><a href="Kur_Dithering.html">Dithering (Дизеринг)</a></li>
+                        <li><a href="tone-mapping.html">Tone Mapping</a></li>
+                        <li><a href="texture-filtering.html">Фильтрация текстур</a></li>
+                    </ul>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ФУТЕР -->
+        <footer class="site-footer">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>О проекте</h3>
+                    <p>Электронный глоссарий приёмов компьютерной графики: справочные материалы, интерактивные схемы алгоритмов и визуальные примеры обработки изображений.</p>
+                    <div class="social-links-wrapper">
+                        <p class="social-title">Материалы и ресурсы:</p>
+                        <div class="social-buttons-row">
+                            <a href="https://youtube.com" target="_blank" rel="noopener" class="social-btn" title="Видеолекции" aria-label="YouTube">
+                                <span class="social-icon">▶</span>
+                            </a>
+                            <a href="https://github.com" target="_blank" rel="noopener" class="social-btn" title="Репозиторий проекта" aria-label="GitHub">
+                                <span class="social-icon">&lt;/&gt;</span>
+                            </a>
+                            <a href="https://t.me" target="_blank" rel="noopener" class="social-btn" title="Канал ЦОС" aria-label="Telegram">
+                                <span class="social-icon">✈</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3 id="author-contacts">Контакты автора</h3>
+                    <address>
+                        <p>Курсовая работа выполнена в учебных целях (МИРЭА).</p>
+                        <p>Телефон: <a href="tel:+79991111111" class="footer-inline-link">+7 (999) 111-11-11</a></p>
+                        <p>Почта: <a href="mailto:student@edu.mirea.ru" class="footer-inline-link">student@edu.mirea.ru</a></p>
+                    </address>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 ЦОС Портал — Электронный глоссарий приёмов компьютерной графики. Все права защищены.</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <div class="floating-controls">
+        <aside class="sticky-arrow-box">
+            <a href="#page-top" class="arrow-link" title="Наверх" aria-label="Наверх">▲</a>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
